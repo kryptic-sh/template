@@ -108,6 +108,11 @@ Rust code is always idiomatic.
   `manual_let_else`, `map_unwrap_or`, `use_self` and `redundant_pub_crate`. An
   existing repository turns them on in a refactor of its own that fixes what
   they find.
+- Give every member its `[lints]` in the change that adds the workspace table:
+  cargo warns about one without it (`missing_lints_inheritance`), and CI denies
+  warnings. A member that isn't clean yet gets an empty `[lints]`. Cargo refuses
+  `workspace = true` beside a member's own lint settings, so those, such as
+  `check-cfg`, go in the workspace table.
 - Silence a lint only on the smallest item, with
   `#[expect(lint, reason = "…")]`. Use `#[allow]`, with a reason, only where the
   lint fires in some builds and not others (a platform, a feature, tests).
