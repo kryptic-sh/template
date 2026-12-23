@@ -1,7 +1,7 @@
 # Repository instructions
 
-Replace this paragraph with what the project is, what it is for, and where its
-plan and open work live.
+Replace this paragraph with what the project is, what it is for, where its plan
+and open work live, and which topic docs to read before what kind of change.
 
 <!-- org-rules:start -->
 <!-- This block comes from kryptic-sh/template: edit it there, not here. -->
@@ -211,14 +211,51 @@ For repositories that have them.
 - The line limits under "File size" do not apply to a shader body. Split one
   only when one build can no longer be followed through its conditionals.
 
+### Backlog and plans
+
+- `docs/backlog.md` holds only open work: whatever a session raised and did not
+  finish, a deferred finding, a parked branch, a check somebody should still
+  make, a decision waiting on the owner. It gets its entry before the session
+  ends.
+- An entry has an id (`B-UPPER-KEBAB`) and a date, is short, and makes sense to
+  somebody who wasn't there: what is open, what it would take, the evidence in a
+  line or two (a symbol, a test name, a commit; no line numbers), and the
+  options where it waits on a decision. About ten lines are enough; what needs
+  more than 40 is a topic doc or a plan. Who works on what is one entry,
+  rewritten in place.
+- Topic docs hold everything else worth keeping: measurements, diagnosis, known
+  limits, decisions made, and ideas declined with the reason. Where no doc owns
+  the topic, create `docs/<kebab-topic>.md`, and list it if the repository has a
+  docs index; declined ideas without a topic go to `docs/declined.md`. Each fact
+  has one home, and other places link to it. A topic doc keeps what still binds
+  or explains the code today; the rest is in `git log`.
+- AGENTS.md links the topic docs an agent needs, from the rule each explains, or
+  in a line of its own that says when to read it (`docs/<topic>.md`: before
+  changing …), and the docs index where there is one. The links go in the
+  repository's own part, and the change that adds, moves or renames such a doc
+  updates them.
+- Delete, never annotate. The change that ships or closes an item deletes its
+  entry in the same commit, and cuts a partly done one down to what is left.
+  Before deleting an entry, a plan or a doc, search code, tests and docs for its
+  id or path.
+- Check an entry against the tree before carrying it forward, and delete what no
+  longer holds.
+- The session that orchestrates the work prunes the backlog at each release, and
+  when it passes about 1,000 lines: readers check a range of entries each
+  against the tree and propose delete, move or trim; a writer applies it, moves
+  first; a reviewer checks that nothing open was lost, above all in long entries
+  with one open item at the end. Moves, deletes and trims land in separate
+  commits.
+- `docs/plan/00-index.md` lists each plan with its status. Delete a plan when it
+  is completed, and retire it the same way when only a few of its items are
+  still open, which move to the backlog first. Either way, what it established
+  goes to the topic's doc, and its index line is marked done, without the link.
+- Only the backlog and open plans cite a plan's slice ids: code, tests, names
+  and lasting docs outlive the plan. Existing citations go when their file is
+  touched.
+
 ### Docs
 
-- `docs/backlog.md` holds open work, open decisions, and what was settled or
-  declined with the reason. Delete an entry when it ships, name symbols rather
-  than line numbers, and state the evidence.
-- Plans live in `docs/plan/`, listed in `docs/plan/00-index.md`. Delete a plan
-  when it ships: leftovers go to the backlog, what it established to the doc
-  that owns the topic, and its index line is marked done.
 - Update every doc that describes what a change touched, in the same commit.
 - A move changes no wording beyond the references it makes wrong, and lands
   apart from content edits.

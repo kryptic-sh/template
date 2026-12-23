@@ -1,4 +1,4 @@
 # Backlog
 
-Open work, open decisions, and what was settled or declined with the reason.
-Delete an entry when it ships.
+Open work only. Everything else worth keeping goes to the doc that owns the
+topic. Delete an entry in the commit that ships it.
