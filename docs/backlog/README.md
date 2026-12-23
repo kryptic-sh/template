@@ -5,4 +5,8 @@ directory. The commit that closes an item deletes its file and its line.
 
 ## Waiting on the owner
 
-## Open
+## Next
+
+## Area
+
+Replace this heading with one per area of the project.
