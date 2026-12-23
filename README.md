@@ -19,7 +19,7 @@ Then, in the new repository:
   is edited and synced from the template only;
 - check the year and holder in `LICENSE`;
 - add the first phase file under `docs/plan/` and list it in
-  `docs/plan/00-index.md`;
+  `docs/plan/README.md`;
 - add the project's build files, CI workflows and `.gitignore` entries.
 
 Settings, secrets and rulesets are not copied. Set settings and secrets on the
