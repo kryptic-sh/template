@@ -18,12 +18,14 @@ and this project adheres to
   the alias `cargo fmtv` (`--config imports_layout=Vertical`), so that adding an
   import changes one line. A repository switches with its own reformatting
   commit.
+- The shared Rust rules have a file that needs more than about 20 items from one
+  module import the module and qualify the names, in new code and touched files.
 - The shared rules have a "Known issues" section: faults in compilers, linkers,
   drivers, operating systems, CI runners and dependencies that a repository
   meets but cannot fix go in its `docs/known-issues.md`.
 - The shared rules have a "Pull requests" section, split by side: rules for both
   sides, for pull requests to our repositories, and for our own contributions
-  elsewhere, where we never merge.
+  elsewhere, where we merge only our own once a maintainer has approved them.
 
 ### Changed
 
