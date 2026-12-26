@@ -14,6 +14,10 @@ and this project adheres to
   `debug = "line-tables-only"`, so dev and test builds write less to disk. The
   main root also drops dependencies' debug info. A repository gets the rule when
   `scripts/sync-agents.py` runs on it.
+- The shared Rust rules put each imported item on its own line, formatted with
+  the alias `cargo fmtv` (`--config imports_layout=Vertical`), so that adding an
+  import changes one line. A repository switches with its own reformatting
+  commit.
 
 ### Changed
 
