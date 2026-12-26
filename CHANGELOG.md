@@ -11,6 +11,6 @@ and this project adheres to
 ### Added
 
 - The shared Rust rules have every workspace root set a small dev profile,
-  `debug = "line-tables-only"`, so dev and test builds write less to disk. A
-  root whose members are the repository's crates also drops dependencies' debug
-  info. A repository gets the rule when `scripts/sync-agents.py` runs on it.
+  `debug = "line-tables-only"`, so dev and test builds write less to disk. The
+  main root also drops dependencies' debug info. A repository gets the rule when
+  `scripts/sync-agents.py` runs on it.
