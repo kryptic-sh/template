@@ -18,6 +18,12 @@ and this project adheres to
   the alias `cargo fmtv` (`--config imports_layout=Vertical`), so that adding an
   import changes one line. A repository switches with its own reformatting
   commit.
+- The shared rules have a "Known issues" section: faults in compilers, linkers,
+  drivers, operating systems, CI runners and dependencies that a repository
+  meets but cannot fix go in its `docs/known-issues.md`.
+- The shared rules have a "Pull requests" section, split by side: rules for both
+  sides, for pull requests to our repositories, and for our own contributions
+  elsewhere, where we never merge.
 
 ### Changed
 
