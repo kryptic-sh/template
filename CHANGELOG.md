@@ -14,3 +14,8 @@ and this project adheres to
   `debug = "line-tables-only"`, so dev and test builds write less to disk. The
   main root also drops dependencies' debug info. A repository gets the rule when
   `scripts/sync-agents.py` runs on it.
+
+### Changed
+
+- The shared rules name a plan `docs/plan/<kebab-name>.md`, without a number:
+  the name is its id, and `docs/plan/README.md` gives the build order.
