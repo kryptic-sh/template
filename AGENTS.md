@@ -113,7 +113,8 @@ Rust code is always idiomatic.
   and qualify the names (`use ash::vk;`, then `vk::Instance`). No glob as the
   shortcut; globs stay fine for a prelude, for `use super::*` in tests and for
   an enum's variants in a small function. This is for new code and files a
-  change already touches: no mass rewrite, and never mixed into a move.
+  change already touches: no mass rewrite outside a refactor plan, and never
+  mixed into a move.
 - The shared clippy lints go in `[workspace.lints.clippy]`, with
   `lints.workspace = true` in each member (`[lints.clippy]` for a single crate),
   beside any the repository adds: `deny` for `or_fun_call` and
