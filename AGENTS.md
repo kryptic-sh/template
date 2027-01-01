@@ -435,6 +435,28 @@ collaborator:
   merge button, auto-merge or pushing its commits to the default branch: the
   maintainers do.
 
+### Maintenance
+
+Routine upkeep of our repositories:
+
+- Check for dependabot pull requests when you start work in a repository and
+  babysit them into the default branch: read the diff, check the version and its
+  pin against upstream (a pin is a commit SHA with the version beside it),
+  review it like any other pull request, and merge it when it is sound — a bump
+  left open keeps every run on the old version and collects conflicts against
+  new work.
+- Where a repository's CI does not run on pull requests, run it on the branch
+  the way that repository's own rules say (hrdr: `gh workflow run` on the pull
+  request's branch, merge only when green), then watch the run of the commit
+  that landed.
+- Hold a dependabot pull request back, and say in the backlog why, when the bump
+  needs a decision the rules leave to the owner: a major that changes behaviour
+  the project relies on, a version pinned for a reason, or anything the
+  repository's rules say waits for the owner.
+- Look past dependabot as well: re-read the maintenance reminders the repository
+  records (a pinned protocol version, a workaround with a "delete when", the
+  backlog's Waiting-on-owner list) and file what is due.
+
 <!-- org-rules:end -->
 
 ## This project
